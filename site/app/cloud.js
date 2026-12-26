@@ -10,7 +10,7 @@ export const session = () => read(SESSION);
 async function call(path, {token, headers, ...o} = {}) {
   const r = await fetch(CONFIG.url + path, {...o, headers: {apikey: CONFIG.key, 'content-type': 'application/json', ...(token && {authorization: `Bearer ${token}`}), ...headers}});
   const text = await r.text();
-  if (!r.ok) throw Object.assign(new Error(text.slice(0, 200)), {status: r.status});
+  if (!r.ok) { let code; try { code = JSON.parse(text).error; } catch { /* رد غير JSON */ } throw Object.assign(new Error(text.slice(0, 200)), {status: r.status, code}); }
   return text ? JSON.parse(text) : null;
 }
 const keep = b => { const s = {access: b.access_token, refresh: b.refresh_token, exp: Date.now() + b.expires_in * 1000, uid: b.user.id, email: b.user.email}; localStorage.setItem(SESSION, JSON.stringify(s)); return s; };
@@ -32,6 +32,8 @@ async function fresh() {
     throw e;
   }
 }
+// استدعاء دالة على الخادم باسم المستخدمة
+export async function ask(fn, body) { return call(`/functions/v1/${fn}`, {method: 'POST', token: (await fresh()).access, body: JSON.stringify(body), signal: AbortSignal.timeout(85e3)}); }
 // لا يُمسح شيء من الجهاز قبل التأكد من رفعه
 export async function signOut() {
   await sync();

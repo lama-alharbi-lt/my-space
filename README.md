@@ -3,6 +3,7 @@
 - التشغيل على الجهاز: `node dev-server.mjs` ثم فتح http://localhost:4173
 - الاختبارات: `node --test "tests/*.test.mjs"`
 - النشر تلقائي عند كل `git push` إلى الفرع `main`.
+- ترتيب ورقة الدفتر بالذكاء الاصطناعي: دالة `supabase/functions/sort-notes`. المفتاح `ANTHROPIC_API_KEY` في أسرار Supabase فقط، ولا يوضع في الكود. تُنشر الدالة على Supabase منفصلة عن الموقع.
 
 قبل العمل على أي لابتوب: `git pull`، وبعد الانتهاء: `git push`.
 

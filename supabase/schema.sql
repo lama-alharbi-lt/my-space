@@ -26,3 +26,4 @@ begin
   return new;
 end $$;
 create trigger items_keep_newest before insert or update on public.items for each row execute function public.items_keep_newest();
+revoke execute on function public.items_keep_newest() from public, anon, authenticated;

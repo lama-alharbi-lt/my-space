@@ -15,7 +15,7 @@ test('المدخلات: تُرفض الفارغة والطويلة والتار�
 });
 test('الطلب: التقويم والأسطر المرقمة، بلا إعدادات ترفضها النماذج', () => {
   const r = request(check(body), 'm'), c = r.messages[0].content;
-  assert.match(c, /2026-12-27 الأحد \(اليوم\)/); assert.match(c, /2026-12-31 الخميس/); assert.match(c, /2\. عندهم 40 موظف/);
+  assert.match(c, /2026-12-27 الأحد \(اليوم\)/); assert.match(c, /2026-12-28 الاثنين \(غدًا، بكرة\)\n2026-12-29 الثلاثاء \(بعد غد، بعد بكرة\)\n/); assert.match(c, /2026-12-31 الخميس\n/); assert.match(c, /2\. عندهم 40 موظف/);
   for (const k of ['temperature', 'top_p', 'thinking']) assert.ok(!(k in r));
 });
 test('الرد: يُقبل الصحيح ويُصحح المخالف', () => {
